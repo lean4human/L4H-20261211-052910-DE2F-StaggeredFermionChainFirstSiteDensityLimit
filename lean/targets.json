@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-052910-DE2F-StaggeredFermionChainFirstSiteDensityLimit",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For the open staggered fermion chain with staggering II defined below, fix any real coupling $y\\ne 0$ and put $x=|y|$. Prove that the normalized ground-state occupation probability at the first site tends to the following value as the positive integer $n$ tends to infinity through chain lengths $N=3n$.\n\n$$\n\\lim_{n\\to\\infty}\\rho_n^{(1)}(y)=\n\\begin{cases}\n\\dfrac{1+12x^2+24x^4-(1+8x^2)^{3/2}}{32x^2}, & 0<x<1,\\\\[6pt]\n\\dfrac{1-4x^2+8x^4-8x(x^2-1)^{3/2}}{16x^2}, & x\\ge 1.\n\\end{cases}\n$$\n\nAt $x=1$ the value is $5/16$. The dependence on $|y|$ follows from a diagonal unitary in the occupation basis. Multiply each basis vector by $(-1)^m$, where $m$ counts its occupied sites of the forms $3p-2$ and $3p-1$. This conjugates $Q(y)$ to $Q(-y)$, preserves particle number, and commutes with the first-site occupation operator. At the exactly solvable point $y=0$, the polarized configuration described in the paper gives first-site density zero for every $n\\ge 1$.",
+          "title": "First-site density limit in the open staggered fermion chain",
+          "value": "The conjecture gives the exact thermodynamic-limit occupation probability at the first site of the open chain in both coupling regimes."
+        },
+        "zh": {
+          "statement": "对下文定义的交错 II 开边界费米子链，任取固定的实耦合参数 $y\\ne 0$，令 $x=|y|$。证明当正整数 $n$ 趋于无穷、链长取 $N=3n$ 时，基态在首格点的归一化占据概率收敛到下列数值。\n\n$$\n\\lim_{n\\to\\infty}\\rho_n^{(1)}(y)=\n\\begin{cases}\n\\dfrac{1+12x^2+24x^4-(1+8x^2)^{3/2}}{32x^2}, & 0<x<1,\\\\[6pt]\n\\dfrac{1-4x^2+8x^4-8x(x^2-1)^{3/2}}{16x^2}, & x\\ge 1.\n\\end{cases}\n$$\n\n当 $x=1$ 时，极限值为 $5/16$。用占据基中的对角酉变换可见密度只依赖于 $|y|$。令 $m$ 为一个构型中形如 $3p-2$ 或 $3p-1$ 的已占据格点数，将相应的基向量乘以 $(-1)^m$。此变换将 $Q(y)$ 共轭为 $Q(-y)$，保持粒子数，并与首格点占据算符交换。在可以精确求解的 $y=0$ 处，原文给出的极化构型对每个 $n\\ge 1$ 的首格点密度均为零。",
+          "title": "开边界交错费米子链的首格点密度极限",
+          "value": "本猜想给出开边界链首格点在弱耦合和强耦合下的精确热力学极限占据概率。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Matteo Beccaria",
+          "Christian Hagendorf"
+        ],
+        "locator": "Section Three, subsection Two, part Three, on printed and PDF page thirteen, Equation Seven and the unnumbered strong-coupling formula in the same subsection.",
+        "path": "README.md",
+        "prior_credit": "Beccaria and Hagendorf proposed the two limiting formulas from stable coefficients in the finite-chain expansions. They report weak-coupling checks through eight particles and strong-coupling checks through seven. They credit their reference three for the finite-chain first-site density at the uniform critical coupling.",
+        "revision": "6a6a50dafc791b0eb85a2327a93efb282c73eaf4",
+        "sha256": "cf89922c09865ad6c54c6c3554c1aed6ba878762e3d99d43271e7a289355b1d4"
+      },
+      "state": "preparing",
+      "target_digest": "18eebb32394d434f0c606280e7c0110f8878e2c7f50c63e5bc78a16391308844"
+    }
+  }
 }
