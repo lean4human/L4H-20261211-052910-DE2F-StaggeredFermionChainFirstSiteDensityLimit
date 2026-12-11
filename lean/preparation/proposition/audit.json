@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The fictitious sites are empty and are represented by the absence of exterior edges from the real site index set.",
+      "clause": "open-hard-core-configurations",
+      "conclusion": "The subtype is exactly the orthonormal occupation index set used to represent the finite Hilbert space.",
+      "definitions": "A Boolean occupation function is the binary configuration in the paper, and the cardinality of its true entries counts the particles.",
+      "dependencies": "The Boolean representation uses the finite site interval and corresponds to the hard-core rule on paper pages two and three.",
+      "hypotheses": "The chain has free ends, so there is no exclusion condition between the first and last real sites.",
+      "nonvacuity": "The zero configuration is allowed, and every positive chain size has admissible configurations in the required particle sector.",
+      "quantifiers": "Each positive particle count determines one finite chain, and the adjacency rule applies to every pair of consecutive real sites.",
+      "scope_and_credit": "The source model is the open spinless fermion chain in Section Two, subsection One, of Beccaria and Hagendorf.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The fictitious neighbors have identity projectors, and the prefix for deletion at the first site is empty.",
+      "clause": "dressed-supercharge-and-staggering",
+      "conclusion": "Zero-based site residues zero and one receive the real parameter, and residue two receives one, exactly as in source Equation Two.",
+      "definitions": "A nonzero entry deletes a true occupation in the column configuration and multiplies by the sign of the occupied prefix and the site coupling.",
+      "dependencies": "The fermionic sign comes from ordering creation operators by real site number, and the orthonormal occupation basis gives the matrix representation.",
+      "hypotheses": "Both neighboring projectors act as the identity on a deletion from an admissible occupied site because its real neighbors must be empty.",
+      "nonvacuity": "A valid occupied site can be deleted while keeping the resulting configuration admissible, so the update rule represents the dressed annihilator.",
+      "quantifiers": "Each matrix entry is a sum over the finitely many real sites, with the same staggering in every consecutive block of three.",
+      "scope_and_credit": "Section Two, subsection One, and Equation Two define the dressed annihilator and staggering used by the two authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Natural index zero represents the three-site, one-particle chain. The coupling zero is outside the convergence proposition.",
+      "clause": "zero-energy-sector",
+      "conclusion": "The support condition selects precisely the sector with one particle per block on average, meaning a total particle count equal to the block count.",
+      "definitions": "The conjugate transpose represents the Hilbert-space adjoint, and the sum of the two matrix products is its anticommutator with the supercharge.",
+      "dependencies": "The sector uses the finite configuration model, the occupation count, and the sum of the two products in the source Hamiltonian.",
+      "hypotheses": "The vector is nonzero, the Hamiltonian kills it, and its coefficient at each configuration of a different particle number is zero.",
+      "nonvacuity": "The paper recalls existence and dimension one for all nonzero couplings and these chain sizes through its cited cohomology argument.",
+      "quantifiers": "For each positive chain size and each fixed nonzero real coupling, the model admits consideration of every nonzero state in the prescribed sector.",
+      "scope_and_credit": "The zero-energy characterization and the existence result are recalled in Section Two, subsection One, on paper page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-based index zero selects physical site one and is valid for every chain of positive size.",
+      "clause": "normalized-first-site-density",
+      "conclusion": "The fraction gives the expectation of the number operator at the first site divided by the squared norm of the same state.",
+      "definitions": "The number operator selects configurations whose first occupation is true, and the squared complex norm of a coefficient gives its weight.",
+      "dependencies": "The diagonal action of the number operator and an orthonormal occupation basis turn the source expectation into two finite sums.",
+      "hypotheses": "Orthonormality identifies the total squared norm with the sum of all coefficient weights, which is strictly positive for the nonzero vector.",
+      "nonvacuity": "The finite norm is positive, and scalar rescaling cancels between numerator and denominator for any representative of the ground-state line.",
+      "quantifiers": "The normalized density is evaluated for each admissible nonzero zero-energy vector at a fixed size and coupling.",
+      "scope_and_credit": "Section Three, subsection One, part Three, opens with the normalized density definition used again for staggering two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is outside this branch as a division formula, and the value at absolute coupling one is assigned to the strong branch.",
+      "clause": "weak-coupling-branch",
+      "conclusion": "The numerator retains the constant one, the coefficients twelve and twenty-four, and the subtracted three-halves power over thirty-two times the squared coupling.",
+      "definitions": "The branch uses the absolute coupling, and the three-halves power is the nonnegative base multiplied by its real square root.",
+      "dependencies": "The branch corresponds to Equation Seven on paper page thirteen and the sign symmetry converts the source positive-coupling expression to the absolute coupling.",
+      "hypotheses": "The weak branch assumes a positive absolute coupling strictly below one, so its denominator is positive.",
+      "nonvacuity": "The branch covers all strictly positive magnitudes below one, and the ground-state existence requirement makes the density sequence meaningful.",
+      "quantifiers": "For every fixed nonzero real coupling whose absolute value is less than one, the limit must take the weak-coupling value.",
+      "scope_and_credit": "Beccaria and Hagendorf support the conjecture with stable weak-coupling coefficients checked through eight particles.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At magnitude one the radical term vanishes, and the numerator equals five with denominator sixteen, agreeing with the stated critical value.",
+      "clause": "strong-coupling-branch",
+      "conclusion": "The numerator subtracts four times the square and eight times the magnitude times that power, adds eight times the fourth power, and divides by sixteen times the square.",
+      "definitions": "The factor raised to the three-halves power has base equal to the squared magnitude minus one, represented by multiplying the base by its real square root.",
+      "dependencies": "The unnumbered strong-coupling formula on paper page thirteen supplies the noncritical branch, while the uniform chain value is cited on page ten.",
+      "hypotheses": "The branch condition makes the square-root radicand nonnegative and the denominator strictly positive.",
+      "nonvacuity": "The strong branch contains the entire interval above one, and the critical-chain value is separately known from the exact finite-chain formula.",
+      "quantifiers": "For every fixed real coupling whose absolute value is at least one, the limit must take the strong-coupling value.",
+      "scope_and_credit": "Beccaria and Hagendorf checked the strong-coupling coefficients through seven particles and credit Beccaria and de Angelis for the uniform critical density.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero coupling the paper gives the polarized occupation of the second site of each block, so its first site is empty for every positive size.",
+      "clause": "sign-and-zero-coupling-scope",
+      "conclusion": "Conjugation changes the sign of the variable terms of the supercharge, transports zero-energy states, and leaves the normalized first-site density invariant.",
+      "definitions": "The parity sign counts occupied sites with staggered coupling. It is a diagonal unitary in the occupation basis and its own inverse.",
+      "dependencies": "The sign argument follows directly from the couplings of Equation Two and the occupied-site deletion matrix of the supercharge.",
+      "hypotheses": "Deleting an occupation changes this parity exactly at a site carrying the variable coupling, and the unitary preserves particle number and occupation.",
+      "nonvacuity": "The symmetry pairs two actual ground-state spaces for each nonzero magnitude, using the existence recalled on paper page three.",
+      "quantifiers": "The target covers both signs of every nonzero real coupling, and the paper gives a separate exact observation at zero coupling.",
+      "scope_and_credit": "Absolute value records an equivalent real-domain formulation of the authors’ conjecture and the zero-coupling observation remains background.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first sequence term is the one-particle chain, the two branches cover all nonzero magnitudes, and the critical magnitude is included.",
+      "clause": "pointwise-thermodynamic-convergence",
+      "conclusion": "The sequence converges at infinity to the specified real piecewise value for the chosen coupling, with convergence asserted pointwise.",
+      "definitions": "The natural index shifted by one enumerates all positive particle counts. The sequence values are the normalized first-site expectations.",
+      "dependencies": "The occupation ratio, the absolute-coupling branches, and the reindexing of the positive lengths connect the source thermodynamic limit to the Lean filter statement.",
+      "hypotheses": "The finite-chain existence clause prevents a vacuous assignment, and the coefficient support condition fixes the particle sector at every index.",
+      "nonvacuity": "Existence and a one-dimensional ground-state space are recalled in the source, so representative independence follows from the normalized expectation.",
+      "quantifiers": "For each fixed nonzero real coupling, one real sequence is quantified, with a nonzero zero-energy state required at every size and equality for every permitted representative.",
+      "scope_and_credit": "The original conjecture is in Section Three, subsection Two, part Three, before the separately stated finite-size endpoint identity. The paper combines the two statements to obtain the last-site limit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b261b959b44a35d9b5baa24cd1b00d50c7214c7fe9728948b6a89798fd3480d3",
+  "repository": "lean4human/L4H-20261211-052910-DE2F-StaggeredFermionChainFirstSiteDensityLimit",
+  "reviewer_operation": "site-review-Zh4ME4NHQTA7LPtBDupU2gFmDqgwlSyNbvquY30zEoo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The authors’ second arXiv version explicitly identifies the first site on page twelve and presents its two thermodynamic-limit expressions on page thirteen. It labels the earlier statements as conjectures when deriving the distinct last-site consequence. The hard-core configuration, free ends, staggered supercharge, Hilbert adjoint, ground-state sector, and normalized density all have matching definitions. The frozen target asserts pointwise convergence, requires existence and a common normalized density at every positive size, and obtains both real coupling signs from the occupation parity symmetry. It covers the critical value and excludes zero coupling as in its stated scope.",
+  "source_digest": "cf89922c09865ad6c54c6c3554c1aed6ba878762e3d99d43271e7a289355b1d4",
+  "target_id": "proposition"
+}

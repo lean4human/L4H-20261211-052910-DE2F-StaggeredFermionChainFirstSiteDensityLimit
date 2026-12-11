@@ -24,6 +24,30 @@
           "value": "本猜想给出开边界链首格点在弱耦合和强耦合下的精确热力学极限占据概率。"
         }
       },
+      "review": {
+        "boundary_cases": "The strong branch includes the uniform critical magnitude and yields five sixteenths. At zero coupling the polarized state has first-site density zero and the convergence assertion excludes that coupling.",
+        "correspondence": {
+          "conclusion": "For each fixed coupling the sequence tends to the weak- or strong-coupling value specified by its absolute magnitude, with the critical value covered by the strong-coupling formula.",
+          "correspondence": "The zero-based natural index begins at one particle, and a positive radicand or a zero radicand at the critical point allows the fractional powers to be expressed with real square roots.",
+          "definitions": "The target uses a finite hard-core occupation basis, the ordered deletion sign, the dressed staggered supercharge and its adjoint, and the normalized occupation expectation at site one.",
+          "hypotheses": "The chain is open with staggering two, has three sites per particle, and the density is taken in its nonzero zero-energy ground state in the indicated particle sector for each nonzero real coupling.",
+          "reviewer": "site-review-Zh4ME4NHQTA7LPtBDupU2gFmDqgwlSyNbvquY30zEoo",
+          "scope": "This is the independently stated first-site conjecture at length three times the particle count. The source states a separate finite-size endpoint ratio and uses both conjectures to deduce the last-site limit.",
+          "source_statement": "Beccaria and Hagendorf, second arXiv version, Section Three, subsection Two, part Three, present the first-site limit in Equation Seven and in the unnumbered strong-coupling formula on page thirteen."
+        },
+        "dependencies": "The source supplies the open-chain and staggered definitions on pages two through four and the normalized expectation on page nine. The target uses only Mathlib for its definitions and the limit statement.",
+        "domains": "Real nonzero couplings, positive particle counts, finitely many admissible open-chain configurations, and complex coefficients for the nonzero zero-energy state.",
+        "evidence": {
+          "audit_sha256": "6e8047bcd6e01df9ebadc816d8f57071314881a8223753683903d0e8640b5bc0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b261b959b44a35d9b5baa24cd1b00d50c7214c7fe9728948b6a89798fd3480d3"
+        },
+        "nonvacuity": "The paper recalls a one-dimensional ground-state space at nonzero coupling. The target explicitly requires existence and agreement of normalized density for every representative at every positive size.",
+        "preparer": "site-publication-6a6a50dafc791b0eb85a2327a93efb282c73eaf4",
+        "reviewer": "site-review-Zh4ME4NHQTA7LPtBDupU2gFmDqgwlSyNbvquY30zEoo",
+        "source_sha256": "cf89922c09865ad6c54c6c3554c1aed6ba878762e3d99d43271e7a289355b1d4",
+        "target_digest": "18eebb32394d434f0c606280e7c0110f8878e2c7f50c63e5bc78a16391308844"
+      },
       "source": {
         "authors": [
           "Matteo Beccaria",
@@ -35,7 +59,7 @@
         "revision": "6a6a50dafc791b0eb85a2327a93efb282c73eaf4",
         "sha256": "cf89922c09865ad6c54c6c3554c1aed6ba878762e3d99d43271e7a289355b1d4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "18eebb32394d434f0c606280e7c0110f8878e2c7f50c63e5bc78a16391308844"
     }
   }
