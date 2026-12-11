@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, take an open chain with $N=3n$ sites labeled $1,\\ldots,N$. Its complex Hilbert space has an orthonormal occupation basis indexed by binary configurations $s=(s_1,\\ldots,s_N)$ with $s_j s_{j+1}=0$ for $1\\le j<N$. Sites $0$ and $N+1$ are fixed empty. On a basis vector with site $j$ occupied, the annihilator $c_j$ deletes that particle with sign $(-1)^{\\sum_{i<j}s_i}$. It gives zero when site $j$ is empty. The number operator $n_j=c_j^\\dagger c_j$ acts diagonally by $s_j$. Set $P_j=1-n_j$ and $P_0=P_{N+1}=1$.",
+      "id": "open-hard-core-configurations",
+      "lean_fragment": "    let Config (N : ℕ) :=\n      {s : Fin N → Bool // ∀ i j : Fin N, i.val + 1 = j.val →\n        ¬ (s i = true ∧ s j = true)}\n    let particleCount (N : ℕ) (s : Config N) : ℕ :=\n      (Finset.univ.filter fun i : Fin N => s.val i = true).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, take an open chain with $N=3n$ sites labeled $1,\\ldots,N$. Its complex Hilbert space has an orthonormal occupation basis indexed by binary configurations $s=(s_1,\\ldots,s_N)$ with $s_j s_{j+1}=0$ for $1\\le j<N$. Sites $0$ and $N+1$ are fixed empty. On a basis vector with site $j$ occupied, the annihilator $c_j$ deletes that particle with sign $(-1)^{\\sum_{i<j}s_i}$. It gives zero when site $j$ is empty. The number operator $n_j=c_j^\\dagger c_j$ acts diagonally by $s_j$. Set $P_j=1-n_j$ and $P_0=P_{N+1}=1$.\n\nUse the staggered couplings $(\\lambda_{3p-2},\\lambda_{3p-1},\\lambda_{3p})=(y,y,1)$ for $1\\le p\\le n$. With $d_j=P_{j-1}c_jP_{j+1}$, the supercharge and Hamiltonian are\n$$\nQ(y)=\\sum_{j=1}^N\\lambda_j d_j,\\qquad H(y)=Q(y)Q(y)^\\dagger+Q(y)^\\dagger Q(y),",
+      "id": "dressed-supercharge-and-staggering",
+      "lean_fragment": "    let supercharge (N : ℕ) (y : ℝ) : Matrix (Config N) (Config N) ℂ :=\n      fun s t =>\n        ∑ i : Fin N,\n          if t.val i = true ∧ s.val = Function.update t.val i false then\n            let coupling : ℝ := if i.val % 3 = 2 then 1 else y\n            let occupiedToTheLeft :=\n              (Finset.univ.filter fun j : Fin N => j < i ∧ t.val j = true).card\n            (coupling : ℂ) * (-1 : ℂ) ^ occupiedToTheLeft\n          else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Q(y)=\\sum_{j=1}^N\\lambda_j d_j,\\qquad H(y)=Q(y)Q(y)^\\dagger+Q(y)^\\dagger Q(y),\n$$\nwhere the dagger denotes the Hilbert-space adjoint. For each $n\\ge 1$ and $y\\ne 0$, take any nonzero vector $\\Psi_n(y)$ in the $n$-particle sector with $H(y)\\Psi_n(y)=0$. The paper recalls that this ground-state space is one-dimensional. Define",
+      "id": "zero-energy-sector",
+      "lean_fragment": "    let chainLength (k : ℕ) := 3 * (k + 1)\n    let isGroundState (k : ℕ) (y : ℝ) (ψ : Config (chainLength k) → ℂ) : Prop :=\n      let Q := supercharge (chainLength k) y\n      let H := Q * Q.conjTranspose + Q.conjTranspose * Q\n      ψ ≠ 0 ∧ H.mulVec ψ = 0 ∧\n        ∀ s : Config (chainLength k), particleCount (chainLength k) s ≠ k + 1 → ψ s = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where the dagger denotes the Hilbert-space adjoint. For each $n\\ge 1$ and $y\\ne 0$, take any nonzero vector $\\Psi_n(y)$ in the $n$-particle sector with $H(y)\\Psi_n(y)=0$. The paper recalls that this ground-state space is one-dimensional. Define\n$$\n\\rho_n^{(1)}(y)=\n\\frac{\\langle\\Psi_n(y),n_1\\Psi_n(y)\\rangle}{\\|\\Psi_n(y)\\|^2}.\n$$",
+      "id": "normalized-first-site-density",
+      "lean_fragment": "    let firstDensity (k : ℕ) (ψ : Config (chainLength k) → ℂ) : ℝ :=\n      let firstSite : Fin (chainLength k) := ⟨0, by dsimp [chainLength]; omega⟩\n      let weight (s : Config (chainLength k)) : ℝ := Complex.normSq (ψ s)\n      (∑ s : Config (chainLength k), if s.val firstSite = true then weight s else 0) /\n        (∑ s : Config (chainLength k), weight s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\lim_{n\\to\\infty}\\rho_n^{(1)}(y)=\n\\begin{cases}\n\\dfrac{1+12x^2+24x^4-(1+8x^2)^{3/2}}{32x^2}, & 0<x<1,\\\\[6pt]",
+      "id": "weak-coupling-branch",
+      "lean_fragment": "    let limitValue (y : ℝ) : ℝ :=\n      let x := |y|\n      if x < 1 then\n        (1 + 12 * x ^ 2 + 24 * x ^ 4 - (1 + 8 * x ^ 2) * Real.sqrt (1 + 8 * x ^ 2)) /\n          (32 * x ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\lim_{n\\to\\infty}\\rho_n^{(1)}(y)=\n\\begin{cases}\n\\dfrac{1+12x^2+24x^4-(1+8x^2)^{3/2}}{32x^2}, & 0<x<1,\\\\[6pt]\n\\dfrac{1-4x^2+8x^4-8x(x^2-1)^{3/2}}{16x^2}, & x\\ge 1.\n\\end{cases}\n$$",
+      "id": "strong-coupling-branch",
+      "lean_fragment": "    let limitValue (y : ℝ) : ℝ :=\n      let x := |y|\n      if x < 1 then\n        (1 + 12 * x ^ 2 + 24 * x ^ 4 - (1 + 8 * x ^ 2) * Real.sqrt (1 + 8 * x ^ 2)) /\n          (32 * x ^ 2)\n      else\n        (1 - 4 * x ^ 2 + 8 * x ^ 4 - 8 * x * (x ^ 2 - 1) * Real.sqrt (x ^ 2 - 1)) /\n          (16 * x ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At $x=1$ the value is $5/16$. The dependence on $|y|$ follows from a diagonal unitary in the occupation basis. Multiply each basis vector by $(-1)^m$, where $m$ counts its occupied sites of the forms $3p-2$ and $3p-1$. This conjugates $Q(y)$ to $Q(-y)$, preserves particle number, and commutes with the first-site occupation operator. At the exactly solvable point $y=0$, the polarized configuration described in the paper gives first-site density zero for every $n\\ge 1$.",
+      "id": "sign-and-zero-coupling-scope",
+      "lean_fragment": "    let limitValue (y : ℝ) : ℝ :=\n      let x := |y|\n      if x < 1 then\n        (1 + 12 * x ^ 2 + 24 * x ^ 4 - (1 + 8 * x ^ 2) * Real.sqrt (1 + 8 * x ^ 2)) /\n          (32 * x ^ 2)\n      else\n        (1 - 4 * x ^ 2 + 8 * x ^ 4 - 8 * x * (x ^ 2 - 1) * Real.sqrt (x ^ 2 - 1)) /\n          (16 * x ^ 2)\n    ∀ y : ℝ, y ≠ 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the open staggered fermion chain with staggering II defined below, fix any real coupling $y\\ne 0$ and put $x=|y|$. Prove that the normalized ground-state occupation probability at the first site tends to the following value as the positive integer $n$ tends to infinity through chain lengths $N=3n$.\n\n$$\n\\lim_{n\\to\\infty}\\rho_n^{(1)}(y)=\n\\begin{cases}\n\\dfrac{1+12x^2+24x^4-(1+8x^2)^{3/2}}{32x^2}, & 0<x<1,\\\\[6pt]\n\\dfrac{1-4x^2+8x^4-8x(x^2-1)^{3/2}}{16x^2}, & x\\ge 1.\n\\end{cases}\n$$",
+      "id": "pointwise-thermodynamic-convergence",
+      "lean_fragment": "    ∀ y : ℝ, y ≠ 0 →\n      ∃ ρ : ℕ → ℝ,\n        (∀ k : ℕ,\n          (∃ ψ : Config (chainLength k) → ℂ, isGroundState k y ψ) ∧\n          (∀ ψ : Config (chainLength k) → ℂ, isGroundState k y ψ →\n            ρ k = firstDensity k ψ)) ∧\n        Filter.Tendsto ρ Filter.atTop (nhds (limitValue y))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6a6a50dafc791b0eb85a2327a93efb282c73eaf4",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for pointwise convergence of the normalized first-site density along chains whose length is three times their particle count. It states both coupling regimes, allows both signs by a diagonal unitary, and requires a well-defined density at every positive size.",
+      "credit": "Matteo Beccaria and Christian Hagendorf proposed the limiting formulas from the weak- and strong-coupling expansions. Their reference to Matteo Beccaria and G. F. de Angelis provides the exact finite-chain density at the uniform critical coupling.",
+      "motivation": "The first-site occupation probes the boundary response of an open supersymmetric fermion chain. Stabilization of perturbative coefficients suggests exact thermodynamic values on both sides of the uniform critical coupling.",
+      "statement": "For the open staggered fermion chain with staggering II defined below, fix any real coupling $y\\ne 0$ and put $x=|y|$. Prove that the normalized ground-state occupation probability at the first site tends to the following value as the positive integer $n$ tends to infinity through chain lengths $N=3n$.\n\n$$\n\\lim_{n\\to\\infty}\\rho_n^{(1)}(y)=\n\\begin{cases}\n\\dfrac{1+12x^2+24x^4-(1+8x^2)^{3/2}}{32x^2}, & 0<x<1,\\\\[6pt]\n\\dfrac{1-4x^2+8x^4-8x(x^2-1)^{3/2}}{16x^2}, & x\\ge 1.\n\\end{cases}\n$$\n\nAt $x=1$ the value is $5/16$. The dependence on $|y|$ follows from a diagonal unitary in the occupation basis. Multiply each basis vector by $(-1)^m$, where $m$ counts its occupied sites of the forms $3p-2$ and $3p-1$. This conjugates $Q(y)$ to $Q(-y)$, preserves particle number, and commutes with the first-site occupation operator. At the exactly solvable point $y=0$, the polarized configuration described in the paper gives first-site density zero for every $n\\ge 1$.",
+      "title": "First-site density limit in the open staggered fermion chain"
+    },
+    "zh": {
+      "contribution": "对链长等于粒子数三倍的开链，冻结目标要求逐一证明每个固定非零实耦合下的首格点归一化密度收敛，给出弱耦合与强耦合两个极限值，并要求每个有限链长的密度存在且与基态代表元无关。对角酉变换联系正负耦合。",
+      "credit": "Matteo Beccaria 与 Christian Hagendorf 从弱耦合和强耦合展开提出这两个极限公式。他们引用 Matteo Beccaria 与 G. F. de Angelis 给出的均匀临界耦合精确有限链密度。",
+      "motivation": "首格点占据概率反映具有超对称性的开边界费米子链如何响应交错耦合。展开系数随链长趋于稳定，提示均匀临界耦合两侧各有精确的热力学极限。",
+      "statement": "对下文定义的交错 II 开边界费米子链，任取固定的实耦合参数 $y\\ne 0$，令 $x=|y|$。证明当正整数 $n$ 趋于无穷、链长取 $N=3n$ 时，基态在首格点的归一化占据概率收敛到下列数值。\n\n$$\n\\lim_{n\\to\\infty}\\rho_n^{(1)}(y)=\n\\begin{cases}\n\\dfrac{1+12x^2+24x^4-(1+8x^2)^{3/2}}{32x^2}, & 0<x<1,\\\\[6pt]\n\\dfrac{1-4x^2+8x^4-8x(x^2-1)^{3/2}}{16x^2}, & x\\ge 1.\n\\end{cases}\n$$\n\n当 $x=1$ 时，极限值为 $5/16$。用占据基中的对角酉变换可见密度只依赖于 $|y|$。令 $m$ 为一个构型中形如 $3p-2$ 或 $3p-1$ 的已占据格点数，将相应的基向量乘以 $(-1)^m$。此变换将 $Q(y)$ 共轭为 $Q(-y)$，保持粒子数，并与首格点占据算符交换。在可以精确求解的 $y=0$ 处，原文给出的极化构型对每个 $n\\ge 1$ 的首格点密度均为零。",
+      "title": "开边界交错费米子链的首格点密度极限"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-052910-DE2F-StaggeredFermionChainFirstSiteDensityLimit",
+  "review_scope": {
+    "boundary_cases": "The strong branch includes the uniform critical magnitude and yields five sixteenths. At zero coupling the polarized state has first-site density zero and the convergence assertion excludes that coupling.",
+    "correspondence": {
+      "conclusion": "For each fixed coupling the sequence tends to the weak- or strong-coupling value specified by its absolute magnitude, with the critical value covered by the strong-coupling formula.",
+      "correspondence": "The zero-based natural index begins at one particle, and a positive radicand or a zero radicand at the critical point allows the fractional powers to be expressed with real square roots.",
+      "definitions": "The target uses a finite hard-core occupation basis, the ordered deletion sign, the dressed staggered supercharge and its adjoint, and the normalized occupation expectation at site one.",
+      "hypotheses": "The chain is open with staggering two, has three sites per particle, and the density is taken in its nonzero zero-energy ground state in the indicated particle sector for each nonzero real coupling.",
+      "reviewer": "site-review-Zh4ME4NHQTA7LPtBDupU2gFmDqgwlSyNbvquY30zEoo",
+      "scope": "This is the independently stated first-site conjecture at length three times the particle count. The source states a separate finite-size endpoint ratio and uses both conjectures to deduce the last-site limit.",
+      "source_statement": "Beccaria and Hagendorf, second arXiv version, Section Three, subsection Two, part Three, present the first-site limit in Equation Seven and in the unnumbered strong-coupling formula on page thirteen."
+    },
+    "dependencies": "The source supplies the open-chain and staggered definitions on pages two through four and the normalized expectation on page nine. The target uses only Mathlib for its definitions and the limit statement.",
+    "domains": "Real nonzero couplings, positive particle counts, finitely many admissible open-chain configurations, and complex coefficients for the nonzero zero-energy state.",
+    "nonvacuity": "The paper recalls a one-dimensional ground-state space at nonzero coupling. The target explicitly requires existence and agreement of normalized density for every representative at every positive size.",
+    "preparer": "site-publication-6a6a50dafc791b0eb85a2327a93efb282c73eaf4",
+    "reviewer": "site-review-Zh4ME4NHQTA7LPtBDupU2gFmDqgwlSyNbvquY30zEoo",
+    "source_sha256": "cf89922c09865ad6c54c6c3554c1aed6ba878762e3d99d43271e7a289355b1d4",
+    "target_digest": "18eebb32394d434f0c606280e7c0110f8878e2c7f50c63e5bc78a16391308844"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Matteo Beccaria",
+      "Christian Hagendorf"
+    ],
+    "locator": "Section Three, subsection Two, part Three, on printed and PDF page thirteen, Equation Seven and the unnumbered strong-coupling formula in the same subsection.",
+    "path": "README.md",
+    "prior_credit": "Beccaria and Hagendorf proposed the two limiting formulas from stable coefficients in the finite-chain expansions. They report weak-coupling checks through eight particles and strong-coupling checks through seven. They credit their reference three for the finite-chain first-site density at the uniform critical coupling.",
+    "revision": "6a6a50dafc791b0eb85a2327a93efb282c73eaf4",
+    "sha256": "cf89922c09865ad6c54c6c3554c1aed6ba878762e3d99d43271e7a289355b1d4"
+  },
+  "source_digest": "cf89922c09865ad6c54c6c3554c1aed6ba878762e3d99d43271e7a289355b1d4",
+  "sources": {
+    "README.md": {
+      "sha256": "cf89922c09865ad6c54c6c3554c1aed6ba878762e3d99d43271e7a289355b1d4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Matrix\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    let Config (N : ℕ) :=\n      {s : Fin N → Bool // ∀ i j : Fin N, i.val + 1 = j.val →\n        ¬ (s i = true ∧ s j = true)}\n    let particleCount (N : ℕ) (s : Config N) : ℕ :=\n      (Finset.univ.filter fun i : Fin N => s.val i = true).card\n    let supercharge (N : ℕ) (y : ℝ) : Matrix (Config N) (Config N) ℂ :=\n      fun s t =>\n        ∑ i : Fin N,\n          if t.val i = true ∧ s.val = Function.update t.val i false then\n            let coupling : ℝ := if i.val % 3 = 2 then 1 else y\n            let occupiedToTheLeft :=\n              (Finset.univ.filter fun j : Fin N => j < i ∧ t.val j = true).card\n            (coupling : ℂ) * (-1 : ℂ) ^ occupiedToTheLeft\n          else 0\n    let chainLength (k : ℕ) := 3 * (k + 1)\n    let isGroundState (k : ℕ) (y : ℝ) (ψ : Config (chainLength k) → ℂ) : Prop :=\n      let Q := supercharge (chainLength k) y\n      let H := Q * Q.conjTranspose + Q.conjTranspose * Q\n      ψ ≠ 0 ∧ H.mulVec ψ = 0 ∧\n        ∀ s : Config (chainLength k), particleCount (chainLength k) s ≠ k + 1 → ψ s = 0\n    let firstDensity (k : ℕ) (ψ : Config (chainLength k) → ℂ) : ℝ :=\n      let firstSite : Fin (chainLength k) := ⟨0, by dsimp [chainLength]; omega⟩\n      let weight (s : Config (chainLength k)) : ℝ := Complex.normSq (ψ s)\n      (∑ s : Config (chainLength k), if s.val firstSite = true then weight s else 0) /\n        (∑ s : Config (chainLength k), weight s)\n    let limitValue (y : ℝ) : ℝ :=\n      let x := |y|\n      if x < 1 then\n        (1 + 12 * x ^ 2 + 24 * x ^ 4 - (1 + 8 * x ^ 2) * Real.sqrt (1 + 8 * x ^ 2)) /\n          (32 * x ^ 2)\n      else\n        (1 - 4 * x ^ 2 + 8 * x ^ 4 - 8 * x * (x ^ 2 - 1) * Real.sqrt (x ^ 2 - 1)) /\n          (16 * x ^ 2)\n    ∀ y : ℝ, y ≠ 0 →\n      ∃ ρ : ℕ → ℝ,\n        (∀ k : ℕ,\n          (∃ ψ : Config (chainLength k) → ℂ, isGroundState k y ψ) ∧\n          (∀ ψ : Config (chainLength k) → ℂ, isGroundState k y ψ →\n            ρ k = firstDensity k ψ)) ∧\n        Filter.Tendsto ρ Filter.atTop (nhds (limitValue y))\n",
+    "state": "preparing",
+    "target_digest": "18eebb32394d434f0c606280e7c0110f8878e2c7f50c63e5bc78a16391308844"
+  },
+  "target_id": "proposition"
+}
